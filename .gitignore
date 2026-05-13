@@ -1,0 +1,14 @@
+DerivedData/
+.DS_Store
+xcuserdata/
+build/
+*.xcarchive/
+*.xcresult/
+*.ipa
+*.dSYM
+*.moved-aside
+*.hmap
+docs/*.pdf
+
+# Local release artifacts are kept on the developer machine, not in the public repo.
+releases/

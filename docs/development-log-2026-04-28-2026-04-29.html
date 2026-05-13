@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>BLKero Prompter 开发日志</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+
+    :root {
+      --ink: #151515;
+      --muted: #696969;
+      --line: #dfddd7;
+      --panel: #f7f5ef;
+      --accent: #c99a16;
+      --accent-dark: #6f5208;
+      --black: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 10.6pt;
+      line-height: 1.58;
+      background: white;
+    }
+
+    .cover {
+      border-top: 7px solid var(--black);
+      padding-top: 18mm;
+      min-height: 218mm;
+      position: relative;
+    }
+
+    .kicker {
+      color: var(--accent-dark);
+      font-size: 9.2pt;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8mm 0 5mm;
+      font-size: 31pt;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      width: 78%;
+      color: #3a3a3a;
+      font-size: 13pt;
+      line-height: 1.58;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 18mm;
+    }
+
+    .metric {
+      min-height: 27mm;
+      padding: 10px 11px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 8.2pt;
+    }
+
+    .metric .value {
+      margin-top: 4px;
+      color: var(--black);
+      font-size: 13pt;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .cover-note {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 5mm;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items: end;
+      border-top: 1px solid var(--line);
+      padding-top: 7mm;
+      color: var(--muted);
+      font-size: 9.5pt;
+    }
+
+    .brand {
+      color: var(--black);
+      font-weight: 800;
+      font-size: 12pt;
+    }
+
+    h2 {
+      margin: 11mm 0 4mm;
+      padding-bottom: 2mm;
+      border-bottom: 1px solid var(--line);
+      font-size: 17pt;
+      line-height: 1.25;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      margin: 7mm 0 3mm;
+      font-size: 12.2pt;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 3.6mm;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 5mm;
+    }
+
+    .card {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      page-break-inside: avoid;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent-dark);
+      font-size: 10pt;
+    }
+
+    .timeline {
+      margin-top: 4mm;
+      border-left: 2px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .entry {
+      position: relative;
+      margin: 0 0 6mm;
+      page-break-inside: avoid;
+    }
+
+    .entry::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px white;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 2mm;
+      font-weight: 800;
+    }
+
+    .entry-time {
+      white-space: nowrap;
+      color: var(--accent-dark);
+      font-size: 9.4pt;
+    }
+
+    ul {
+      margin: 0 0 3mm 0;
+      padding-left: 17px;
+    }
+
+    li {
+      margin: 0 0 1.8mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4mm 0 6mm;
+      page-break-inside: avoid;
+    }
+
+    th,
+    td {
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--panel);
+      color: var(--black);
+      font-weight: 800;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fff3c4;
+      color: var(--accent-dark);
+      font-size: 8.8pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .section-break {
+      page-break-before: always;
+    }
+
+    .footer-note {
+      margin-top: 7mm;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--panel);
+      color: #3c3c3c;
+      page-break-inside: avoid;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 9pt;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="kicker">Internal Development Log</div>
+    <h1>BLKero Prompter<br>开发日志</h1>
+    <p class="subtitle">记录 2026 年 4 月 28 日至 2026 年 4 月 29 日期间，从 iPad 原型到 iPhone / iPad 横屏 Universal App 的核心开发进度、测试状态和发布前优化方向。</p>
+
+    <div class="meta-grid">
+      <div class="metric">
+        <div class="label">记录周期</div>
+        <div class="value">04.28 - 04.29</div>
+      </div>
+      <div class="metric">
+        <div class="label">当前版本</div>
+        <div class="value">0.3.0<br>Build 3</div>
+      </div>
+      <div class="metric">
+        <div class="label">平台范围</div>
+        <div class="value">iPhone<br>iPad</div>
+      </div>
+      <div class="metric">
+        <div class="label">当前状态</div>
+        <div class="value">真机安装<br>待信任启动</div>
+      </div>
+    </div>
+
+    <div class="cover-note">
+      <div>
+        <div class="brand">BLKero Prompter</div>
+        <div>简体中文智能提词器。当前阶段以提词体验、播放控制、手动寻句、参数记忆和端侧语音跟随架构为主。</div>
+      </div>
+      <div>
+        <div>生成日期：2026-04-29</div>
+        <div>项目路径：/Users/liuyi/Documents/New project</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>一、阶段概览</h2>
+    <p>本轮开发完成了从基础 iPad 提词器原型到 iPhone / iPad 通用横屏版本的主要功能闭环。产品当前已经具备文稿编辑、自动分句、播放/暂停、当前句高亮、中心进度线、手动寻句、沉浸式播放、倒计时、镜像、参数记忆和横屏设备适配。</p>
+
+    <div class="summary">
+      <div class="card">
+        <strong>产品进度</strong>
+        iPad 端核心体验已完成，iPhone 横屏版本已接入。工程目标已改为 Universal App，并锁定横屏使用。
+      </div>
+      <div class="card">
+        <strong>技术进度</strong>
+        已建立 `SpeechTrackingEngine` 抽象、`FuzzyScriptAligner` 模糊对齐器和预测推进 + 识别校正的播放模型。
+      </div>
+      <div class="card">
+        <strong>测试进度</strong>
+        iOS 真机构建通过；iPhone 17 Pro 已成功配对、构建和安装。启动阶段等待用户在设备上信任开发者证书。
+      </div>
+      <div class="card">
+        <strong>版本进度</strong>
+        当前版本为 0.3.0，Build 3。README、CHANGELOG 和 DEVELOPMENT 已同步更新。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、2026-04-28 开发记录</h2>
+    <div class="timeline">
+      <div class="entry">
+        <div class="entry-head">
+          <div>项目初始化与基础工程搭建</div>
+          <div class="entry-time">约 19:00 - 19:20</div>
+        </div>
+        <ul>
+          <li>创建 SwiftUI iOS 工程 `SmartPrompter`，建立应用入口 `SmartPrompterApp.swift`。</li>
+          <li>搭建首版文件结构：文稿分段、提词视图、控制面板、播放状态管理、语音跟随协议。</li>
+          <li>确定第一阶段目标：先验证提词器主流程，语音识别后续替换为小模型。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>iPad 提词器核心体验实现</div>
+          <div class="entry-time">约 19:20 - 20:10</div>
+        </div>
+        <ul>
+          <li>实现左侧文稿编辑、右侧提词显示的 iPad 分栏工作流。</li>
+          <li>实现自动分句、播放、暂停、重置、当前句高亮和已读内容弱化。</li>
+          <li>加入基础控制项：字号、播放速度、行距、镜像、语音跟随开关。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>语音跟随架构与模糊对齐</div>
+          <div class="entry-time">约 20:10 - 21:00</div>
+        </div>
+        <ul>
+          <li>新增 `SpeechTrackingEngine` 协议，为后续接入端侧小模型保留替换点。</li>
+          <li>新增 `MockSpeechTrackingEngine`，用模拟识别流验证播放头跟随体验。</li>
+          <li>新增 `FuzzyScriptAligner`，把识别片段模糊对齐到文稿 offset，避免依赖完整转写。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>播放速度与高亮稳定性优化</div>
+          <div class="entry-time">约 21:00 - 22:20</div>
+        </div>
+        <ul>
+          <li>将播放模型调整为“预测推进 + 识别校正”：定时器按预估语速推进，识别结果只做前向校正。</li>
+          <li>解决识别速度慢于正常口播导致的体验滞后问题。</li>
+          <li>限制播放中 active segment 单调前进，避免 UI 在识别过程中跳回文章开头。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>提词器控制体验完善</div>
+          <div class="entry-time">约 22:20 - 22:45</div>
+        </div>
+        <ul>
+          <li>增加中心进度线，暂停时可通过上下滑动文稿快速定位到某一句。</li>
+          <li>增加文稿显示宽度滑块和焦点位置滑块，方便控制视线集中区域。</li>
+          <li>增加一键重置和倒计时选项；播放和倒计时时保持沉浸式显示。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>品牌化、沉浸模式与参数持久化</div>
+          <div class="entry-time">约 22:45 - 23:00</div>
+        </div>
+        <ul>
+          <li>App 名称调整为 `BLKero Prompter`，加入开发者信息和 App 图标。</li>
+          <li>增加双击提词空白区域播放/暂停；播放时隐藏控制 UI，仅保留提词内容。</li>
+          <li>新增 `SettingsStore`，通过 `UserDefaults` 持久化字号、速度、行距、宽度、焦点、语音跟随和镜像等参数。</li>
+          <li>更新 README、CHANGELOG、DEVELOPMENT，形成后续 AI 或开发者可读的项目说明。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-break">
+    <h2>三、2026-04-29 开发记录</h2>
+    <div class="timeline">
+      <div class="entry">
+        <div class="entry-head">
+          <div>iPhone 端适配方案落地</div>
+          <div class="entry-time">约 11:20 - 11:27</div>
+        </div>
+        <ul>
+          <li>将工程目标从 iPad-only 调整为 Universal App：`TARGETED_DEVICE_FAMILY = "1,2"`。</li>
+          <li>锁定 iPhone / iPad 横屏方向，仅保留 `LandscapeLeft` 和 `LandscapeRight`。</li>
+          <li>启用 `UIRequiresFullScreen`，避免 iPad 多任务场景破坏横屏-only 使用方式。</li>
+          <li>为 iPhone 横屏新增全屏提词布局：顶部编辑入口、底部紧凑控制栏、文稿编辑弹窗。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>版本信息与文档同步</div>
+          <div class="entry-time">约 11:26 - 11:27</div>
+        </div>
+        <ul>
+          <li>版本更新到 `0.3.0`，Build 更新到 `3`。</li>
+          <li>更新默认文稿描述，从 iPad 单平台改为 iPhone / iPad 双平台。</li>
+          <li>同步更新 README、CHANGELOG、DEVELOPMENT 中的平台、方向和 iPhone 布局说明。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>构建验证</div>
+          <div class="entry-time">约 11:27 - 11:30</div>
+        </div>
+        <ul>
+          <li>执行 iPhoneOS generic build，结果为 `BUILD SUCCEEDED`。</li>
+          <li>执行 iOS Simulator build，结果为 `BUILD SUCCEEDED`。</li>
+          <li>检查生成的 `Info.plist`：`UIDeviceFamily = [1, 2]`，iPhone/iPad 均只支持横屏。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>iPhone 真机接入与安装测试</div>
+          <div class="entry-time">约 11:30 - 11:35</div>
+        </div>
+        <ul>
+          <li>识别到 iPhone 17 Pro，设备名 `BLKero`，并完成 Mac 与 iPhone 配对。</li>
+          <li>用户开启 iPhone Developer Mode 后，设备在 Xcode destinations 中变为可用。</li>
+          <li>执行 iPhone 真机构建，签名和 provisioning 通过，结果为 `BUILD SUCCEEDED`。</li>
+          <li>成功安装到 iPhone，Bundle ID 为 `com.codex.smartprompter`。</li>
+          <li>启动阶段被系统安全策略拦截：开发者证书尚未在 iPhone 的“VPN 与设备管理”中显式信任。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、功能完成度</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>完成内容</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>提词显示</td>
+          <td>自动分句、当前句高亮、已读内容弱化、当前段落自动定位到焦点区域。</td>
+          <td><span class="status">已完成</span></td>
+        </tr>
+        <tr>
+          <td>播放控制</td>
+          <td>播放、暂停、重置、倒计时、双击提词区播放/暂停、沉浸式隐藏控制 UI。</td>
+          <td><span class="status">已完成</span></td>
+        </tr>
+        <tr>
+          <td>手动寻句</td>
+          <td>中心进度线定位；暂停状态下滑动文稿，进度线附近句子成为当前句。</td>
+          <td><span class="status">已完成</span></td>
+        </tr>
+        <tr>
+          <td>参数设置</td>
+          <td>字号、速度、行距、宽度、焦点位置、镜像、语音跟随和倒计时参数持久化。</td>
+          <td><span class="status">已完成</span></td>
+        </tr>
+        <tr>
+          <td>语音跟随</td>
+          <td>当前为 mock 引擎 + 模糊对齐器，播放体验已验证；真实麦克风和小模型尚未接入。</td>
+          <td><span class="status">架构完成</span></td>
+        </tr>
+        <tr>
+          <td>iPhone 适配</td>
+          <td>Universal App、横屏锁定、iPhone 横屏全屏布局、紧凑控制栏和编辑弹窗。</td>
+          <td><span class="status">已完成</span></td>
+        </tr>
+        <tr>
+          <td>真机测试</td>
+          <td>iPhone 配对、开发者模式、构建和安装已通过；启动等待用户信任开发者证书。</td>
+          <td><span class="status">进行中</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、当前技术结构</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>文件</th>
+          <th>职责</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>`ContentView.swift`</td>
+          <td>主界面容器。iPad 使用分栏布局；iPhone 使用横屏全屏提词、顶部编辑入口、底部紧凑控制栏和编辑弹窗。</td>
+        </tr>
+        <tr>
+          <td>`TeleprompterView.swift`</td>
+          <td>提词显示、中心进度线、手动寻句、倒计时覆盖层、镜像显示和自动滚动定位。</td>
+        </tr>
+        <tr>
+          <td>`ControlPanelView.swift`</td>
+          <td>播放、重置、倒计时、镜像、语音跟随和各类滑块控制；根据紧凑高度切换 iPhone 控制栏。</td>
+        </tr>
+        <tr>
+          <td>`TeleprompterViewModel.swift`</td>
+          <td>状态中心。负责文稿、分句、播放状态、倒计时、reading offset、active segment 和语音校正。</td>
+        </tr>
+        <tr>
+          <td>`TeleprompterSettings.swift`</td>
+          <td>提词参数模型和 `UserDefaults` 持久化。</td>
+        </tr>
+        <tr>
+          <td>`FuzzyScriptAligner.swift`</td>
+          <td>将识别文本模糊对齐到原文位置，用于语音跟随校正。</td>
+        </tr>
+        <tr>
+          <td>`SpeechTrackingEngine.swift`</td>
+          <td>语音跟随接口，后续真实识别模型只需要实现该协议。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-break">
+    <h2>六、距离发布版本的可优化内容</h2>
+
+    <h3>1. 语音跟随从 mock 切换到真实端侧能力</h3>
+    <ul>
+      <li>接入麦克风音频采集，统一为 16kHz mono 音频流。</li>
+      <li>加入 VAD 静音检测，降低无效音频对模型和对齐器的干扰。</li>
+      <li>训练或蒸馏小型普通话 CTC / pinyin 模型，只输出足够定位文稿进度的近似结果。</li>
+      <li>完善权限说明、麦克风授权失败状态和无声场景降级策略。</li>
+    </ul>
+
+    <h3>2. 真机与横屏体验 QA</h3>
+    <ul>
+      <li>完成 iPhone 端开发者证书信任后的启动验证。</li>
+      <li>覆盖 iPhone 17 Pro、iPhone Pro Max、iPad mini、iPad Pro 等尺寸下的横屏布局。</li>
+      <li>验证刘海/灵动岛/安全区域下，顶部编辑入口和底部控制栏是否遮挡提词内容。</li>
+      <li>验证长文稿、超长单句、高字号、镜像模式和倒计时的稳定性。</li>
+    </ul>
+
+    <h3>3. 发布准备</h3>
+    <ul>
+      <li>将 Bundle ID 从 `com.codex.smartprompter` 调整为正式上架使用的品牌域名，例如 `com.blkero.prompter`。</li>
+      <li>补齐 App Store Connect 信息：隐私政策、截图、关键词、分类、应用描述和隐私营养标签。</li>
+      <li>通过 TestFlight 做小范围测试，再准备 1.0.0 提审。</li>
+      <li>梳理麦克风数据是否本地处理，明确隐私说明，避免审核阶段产生误解。</li>
+    </ul>
+
+    <h3>4. 用户体验增强</h3>
+    <ul>
+      <li>增加文稿保存/历史列表，避免每次只依赖默认文稿。</li>
+      <li>增加导入/导出文稿能力，例如 TXT、Markdown 或剪贴板批量导入。</li>
+      <li>增加拍摄场景预设：近景口播、远景机位、镜像提词器、演讲台模式。</li>
+      <li>增加更明确的播放状态反馈，尤其是语音跟随开启、暂停、失去音频信号时的状态。</li>
+    </ul>
+
+    <h3>5. 工程质量</h3>
+    <ul>
+      <li>补充单元测试：分句、模糊对齐、settings 编解码、播放 offset 推进。</li>
+      <li>补充 UI 测试：iPhone 横屏布局、iPad 分栏布局、沉浸模式和编辑弹窗。</li>
+      <li>建立版本发布流程：CHANGELOG、Build 号、Archive、TestFlight、回归检查清单。</li>
+      <li>加入崩溃日志和基础诊断信息，方便真实测试阶段定位问题。</li>
+    </ul>
+
+    <div class="footer-note">
+      <strong>发布判断：</strong>当前版本适合作为内部原型和真机体验验证版本。若要进入公开 TestFlight，建议优先完成真实语音跟随、iPhone 启动验证、文稿保存和正式 Bundle ID 调整。若要上架 App Store，需额外补齐隐私政策、审核素材和完整设备回归测试。
+    </div>
+  </section>
+</body>
+</html>

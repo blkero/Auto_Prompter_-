@@ -1,0 +1,399 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6F4A0D1C2C8B4B1A93F1A001 /* SmartPrompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D0F2C8B4B1A93F1A001 /* SmartPrompterApp.swift */; };
+		6F4A0D1D2C8B4B1A93F1A001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D102C8B4B1A93F1A001 /* ContentView.swift */; };
+		6F4A0D1E2C8B4B1A93F1A001 /* TeleprompterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D112C8B4B1A93F1A001 /* TeleprompterView.swift */; };
+		6F4A0D1F2C8B4B1A93F1A001 /* ControlPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D122C8B4B1A93F1A001 /* ControlPanelView.swift */; };
+		6F4A0D202C8B4B1A93F1A001 /* TeleprompterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D132C8B4B1A93F1A001 /* TeleprompterViewModel.swift */; };
+		6F4A0D212C8B4B1A93F1A001 /* TeleprompterSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D142C8B4B1A93F1A001 /* TeleprompterSettings.swift */; };
+		6F4A0D222C8B4B1A93F1A001 /* ScriptSegmenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D152C8B4B1A93F1A001 /* ScriptSegmenter.swift */; };
+		6F4A0D232C8B4B1A93F1A001 /* FuzzyScriptAligner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D162C8B4B1A93F1A001 /* FuzzyScriptAligner.swift */; };
+		6F4A0D242C8B4B1A93F1A001 /* SpeechTrackingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D172C8B4B1A93F1A001 /* SpeechTrackingEngine.swift */; };
+		6F4A0D252C8B4B1A93F1A001 /* MockSpeechTrackingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D182C8B4B1A93F1A001 /* MockSpeechTrackingEngine.swift */; };
+		6F4A0D262C8B4B1A93F1A001 /* ModelSpeechTrackingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D192C8B4B1A93F1A001 /* ModelSpeechTrackingEngine.swift */; };
+		6F4A0D272C8B4B1A93F1A001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F4A0D1A2C8B4B1A93F1A001 /* Assets.xcassets */; };
+		6F4A0D282C8B4B1A93F1A001 /* ScriptDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D292C8B4B1A93F1A001 /* ScriptDocument.swift */; };
+		6F4A0D2A2C8B4B1A93F1A001 /* AppleSpeechTrackingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4A0D2B2C8B4B1A93F1A001 /* AppleSpeechTrackingEngine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		6F4A0D002C8B4B1A93F1A001 /* SmartPrompter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartPrompter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F4A0D0F2C8B4B1A93F1A001 /* SmartPrompterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartPrompterApp.swift; sourceTree = "<group>"; };
+		6F4A0D102C8B4B1A93F1A001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6F4A0D112C8B4B1A93F1A001 /* TeleprompterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterView.swift; sourceTree = "<group>"; };
+		6F4A0D122C8B4B1A93F1A001 /* ControlPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanelView.swift; sourceTree = "<group>"; };
+		6F4A0D132C8B4B1A93F1A001 /* TeleprompterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterViewModel.swift; sourceTree = "<group>"; };
+		6F4A0D142C8B4B1A93F1A001 /* TeleprompterSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterSettings.swift; sourceTree = "<group>"; };
+		6F4A0D152C8B4B1A93F1A001 /* ScriptSegmenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptSegmenter.swift; sourceTree = "<group>"; };
+		6F4A0D162C8B4B1A93F1A001 /* FuzzyScriptAligner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuzzyScriptAligner.swift; sourceTree = "<group>"; };
+		6F4A0D172C8B4B1A93F1A001 /* SpeechTrackingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechTrackingEngine.swift; sourceTree = "<group>"; };
+		6F4A0D182C8B4B1A93F1A001 /* MockSpeechTrackingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSpeechTrackingEngine.swift; sourceTree = "<group>"; };
+		6F4A0D192C8B4B1A93F1A001 /* ModelSpeechTrackingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelSpeechTrackingEngine.swift; sourceTree = "<group>"; };
+		6F4A0D1A2C8B4B1A93F1A001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6F4A0D292C8B4B1A93F1A001 /* ScriptDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptDocument.swift; sourceTree = "<group>"; };
+		6F4A0D2B2C8B4B1A93F1A001 /* AppleSpeechTrackingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechTrackingEngine.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6F4A0D052C8B4B1A93F1A001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6F4A0CFB2C8B4B1A93F1A001 = {
+			isa = PBXGroup;
+			children = (
+				6F4A0D0E2C8B4B1A93F1A001 /* SmartPrompter */,
+				6F4A0D012C8B4B1A93F1A001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6F4A0D012C8B4B1A93F1A001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6F4A0D002C8B4B1A93F1A001 /* SmartPrompter.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6F4A0D0E2C8B4B1A93F1A001 /* SmartPrompter */ = {
+			isa = PBXGroup;
+			children = (
+				6F4A0D0F2C8B4B1A93F1A001 /* SmartPrompterApp.swift */,
+				6F4A0D102C8B4B1A93F1A001 /* ContentView.swift */,
+				6F4A0D112C8B4B1A93F1A001 /* TeleprompterView.swift */,
+				6F4A0D122C8B4B1A93F1A001 /* ControlPanelView.swift */,
+				6F4A0D132C8B4B1A93F1A001 /* TeleprompterViewModel.swift */,
+				6F4A0D142C8B4B1A93F1A001 /* TeleprompterSettings.swift */,
+				6F4A0D292C8B4B1A93F1A001 /* ScriptDocument.swift */,
+				6F4A0D152C8B4B1A93F1A001 /* ScriptSegmenter.swift */,
+				6F4A0D162C8B4B1A93F1A001 /* FuzzyScriptAligner.swift */,
+				6F4A0D172C8B4B1A93F1A001 /* SpeechTrackingEngine.swift */,
+				6F4A0D2B2C8B4B1A93F1A001 /* AppleSpeechTrackingEngine.swift */,
+				6F4A0D182C8B4B1A93F1A001 /* MockSpeechTrackingEngine.swift */,
+				6F4A0D192C8B4B1A93F1A001 /* ModelSpeechTrackingEngine.swift */,
+				6F4A0D1A2C8B4B1A93F1A001 /* Assets.xcassets */,
+			);
+			path = SmartPrompter;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6F4A0CFF2C8B4B1A93F1A001 /* SmartPrompter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F4A0D0B2C8B4B1A93F1A001 /* Build configuration list for PBXNativeTarget "SmartPrompter" */;
+			buildPhases = (
+				6F4A0CFC2C8B4B1A93F1A001 /* Sources */,
+				6F4A0D052C8B4B1A93F1A001 /* Frameworks */,
+				6F4A0D062C8B4B1A93F1A001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SmartPrompter;
+			productName = SmartPrompter;
+			productReference = 6F4A0D002C8B4B1A93F1A001 /* SmartPrompter.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6F4A0CFD2C8B4B1A93F1A001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					6F4A0CFF2C8B4B1A93F1A001 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+				};
+			};
+			buildConfigurationList = 6F4A0D082C8B4B1A93F1A001 /* Build configuration list for PBXProject "SmartPrompter" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 6F4A0CFB2C8B4B1A93F1A001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6F4A0D012C8B4B1A93F1A001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6F4A0CFF2C8B4B1A93F1A001 /* SmartPrompter */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6F4A0D062C8B4B1A93F1A001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F4A0D272C8B4B1A93F1A001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6F4A0CFC2C8B4B1A93F1A001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F4A0D1C2C8B4B1A93F1A001 /* SmartPrompterApp.swift in Sources */,
+				6F4A0D1D2C8B4B1A93F1A001 /* ContentView.swift in Sources */,
+				6F4A0D1E2C8B4B1A93F1A001 /* TeleprompterView.swift in Sources */,
+				6F4A0D1F2C8B4B1A93F1A001 /* ControlPanelView.swift in Sources */,
+				6F4A0D202C8B4B1A93F1A001 /* TeleprompterViewModel.swift in Sources */,
+				6F4A0D212C8B4B1A93F1A001 /* TeleprompterSettings.swift in Sources */,
+				6F4A0D282C8B4B1A93F1A001 /* ScriptDocument.swift in Sources */,
+				6F4A0D222C8B4B1A93F1A001 /* ScriptSegmenter.swift in Sources */,
+				6F4A0D232C8B4B1A93F1A001 /* FuzzyScriptAligner.swift in Sources */,
+				6F4A0D242C8B4B1A93F1A001 /* SpeechTrackingEngine.swift in Sources */,
+				6F4A0D2A2C8B4B1A93F1A001 /* AppleSpeechTrackingEngine.swift in Sources */,
+				6F4A0D252C8B4B1A93F1A001 /* MockSpeechTrackingEngine.swift in Sources */,
+				6F4A0D262C8B4B1A93F1A001 /* ModelSpeechTrackingEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6F4A0D092C8B4B1A93F1A001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6F4A0D0A2C8B4B1A93F1A001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6F4A0D0C2C8B4B1A93F1A001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "BLKero Prompter";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "用于监听朗读进度并自动跟随播放头。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "用于把朗读语音转换为文本片段，以便高亮和滚动跟随当前朗读位置。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.5.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blkero.prompter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6F4A0D0D2C8B4B1A93F1A001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "BLKero Prompter";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "用于监听朗读进度并自动跟随播放头。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "用于把朗读语音转换为文本片段，以便高亮和滚动跟随当前朗读位置。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.5.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blkero.prompter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6F4A0D082C8B4B1A93F1A001 /* Build configuration list for PBXProject "SmartPrompter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F4A0D092C8B4B1A93F1A001 /* Debug */,
+				6F4A0D0A2C8B4B1A93F1A001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F4A0D0B2C8B4B1A93F1A001 /* Build configuration list for PBXNativeTarget "SmartPrompter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F4A0D0C2C8B4B1A93F1A001 /* Debug */,
+				6F4A0D0D2C8B4B1A93F1A001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6F4A0CFD2C8B4B1A93F1A001 /* Project object */;
+}

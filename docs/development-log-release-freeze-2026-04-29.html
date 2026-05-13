@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>BLKero Prompter 发布冻结开发者日志</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 14mm;
+    }
+
+    :root {
+      --ink: #141414;
+      --muted: #676767;
+      --line: #e2ded5;
+      --soft: #f7f4ec;
+      --accent: #b8860b;
+      --accent-dark: #5e4204;
+      --ok: #1f6f43;
+      --warn: #8a5a00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 10.8pt;
+      line-height: 1.62;
+      background: white;
+    }
+
+    .hero {
+      min-height: 130mm;
+      padding-top: 12mm;
+      border-top: 7px solid #111;
+    }
+
+    .eyebrow {
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 9pt;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 7mm 0 5mm;
+      font-size: 29pt;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 168mm;
+      color: #343434;
+      font-size: 13pt;
+      line-height: 1.55;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 13mm;
+    }
+
+    .metric {
+      min-height: 25mm;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--soft);
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 8pt;
+    }
+
+    .metric .value {
+      margin-top: 4px;
+      font-size: 12.5pt;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 10mm 0 4mm;
+      padding-bottom: 2mm;
+      border-bottom: 1px solid var(--line);
+      font-size: 16.5pt;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      margin: 7mm 0 2.5mm;
+      font-size: 12pt;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 3.5mm;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4mm;
+    }
+
+    .card {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      page-break-inside: avoid;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent-dark);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff1c9;
+      color: var(--warn);
+      font-weight: 800;
+      font-size: 8.8pt;
+      white-space: nowrap;
+    }
+
+    .status.ok {
+      background: #dff4e8;
+      color: var(--ok);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 4mm;
+    }
+
+    .entry {
+      position: relative;
+      margin-bottom: 6mm;
+      page-break-inside: avoid;
+    }
+
+    .entry::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px white;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 2mm;
+      font-weight: 800;
+    }
+
+    .time {
+      color: var(--accent-dark);
+      font-size: 9.2pt;
+      white-space: nowrap;
+    }
+
+    ul {
+      margin: 0 0 3mm;
+      padding-left: 17px;
+    }
+
+    li {
+      margin-bottom: 1.7mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4mm 0 6mm;
+      page-break-inside: avoid;
+    }
+
+    th,
+    td {
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 800;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 9.5pt;
+      background: #f6f6f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    pre {
+      margin: 3mm 0 5mm;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fbfaf6;
+      white-space: pre-wrap;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+
+    .note {
+      margin-top: 5mm;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      page-break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 9pt;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="eyebrow">Developer Log / Release Freeze</div>
+    <h1>BLKero Prompter<br>发布冻结开发者日志</h1>
+    <p class="lead">本日志记录 2026 年 4 月 28 日至 2026 年 4 月 29 日的 iPhone / iPadOS 通用版本开发、真机验证、TestFlight 尝试、发布阻塞原因，以及当前候选版本的保存位置。</p>
+
+    <div class="meta-grid">
+      <div class="metric">
+        <div class="label">冻结版本</div>
+        <div class="value">0.3.2<br>Build 5</div>
+      </div>
+      <div class="metric">
+        <div class="label">Bundle ID</div>
+        <div class="value">com.blkero<br>.prompter</div>
+      </div>
+      <div class="metric">
+        <div class="label">平台</div>
+        <div class="value">iPhone<br>iPadOS</div>
+      </div>
+      <div class="metric">
+        <div class="label">发布状态</div>
+        <div class="value">已保存<br>暂缓发布</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>一、当前结论</h2>
+    <p>当前版本已经作为本地发布候选版保存。工程支持 iPhone 和 iPadOS 横屏使用，并已通过普通构建和 Release Archive 验证。TestFlight 上传暂时停止，原因不是工程问题，而是当前 Xcode 使用的 Apple Team 为免费 Personal Team，未加入付费 Apple Developer Program。</p>
+
+    <div class="cards">
+      <div class="card">
+        <strong>已保存版本</strong>
+        Universal iPhoneOS Archive 已保存到项目内，可用于后续恢复发布或对照验证。
+      </div>
+      <div class="card">
+        <strong>发布阻塞</strong>
+        App Store Connect / TestFlight 上传要求付费 Apple Developer Program。当前账号只能继续本地真机测试。
+      </div>
+      <div class="card">
+        <strong>工程状态</strong>
+        Bundle ID 已切换到长期标识 <code>com.blkero.prompter</code>，版本为 <code>0.3.2 (5)</code>。
+      </div>
+      <div class="card">
+        <strong>后续路径</strong>
+        付费加入 Apple Developer Program 后，重新选择 Team、创建 App Store Connect 记录、Archive 并上传。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、版本保存信息</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>当前值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>App 名称</td>
+          <td>BLKero Prompter</td>
+        </tr>
+        <tr>
+          <td>Bundle ID</td>
+          <td><code>com.blkero.prompter</code></td>
+        </tr>
+        <tr>
+          <td>版本</td>
+          <td><code>0.3.2</code></td>
+        </tr>
+        <tr>
+          <td>Build</td>
+          <td><code>5</code></td>
+        </tr>
+        <tr>
+          <td>本地保存 Archive</td>
+          <td><code>releases/0.3.2-5/BLKeroPrompter-0.3.2-5.xcarchive</code></td>
+        </tr>
+        <tr>
+          <td>Organizer Archive</td>
+          <td><code>~/Library/Developer/Xcode/Archives/2026-04-29/BLKeroPrompter-0.3.2-5.xcarchive</code></td>
+        </tr>
+        <tr>
+          <td>方向支持</td>
+          <td>iPhone / iPadOS 均仅支持 Landscape Left 与 Landscape Right</td>
+        </tr>
+        <tr>
+          <td>加密声明</td>
+          <td><code>ITSAppUsesNonExemptEncryption = false</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>说明：</strong>当前 Archive 是 Universal iPhoneOS Archive，包含同一 Target 下的 iPhone 与 iPadOS 版本。iPhone 使用全屏横屏提词布局，iPadOS 保留文稿编辑与提词分栏布局。
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2>三、开发时间线</h2>
+    <div class="timeline">
+      <div class="entry">
+        <div class="entry-head">
+          <div>2026-04-28：iPad 原型与核心提词能力</div>
+          <div class="time">晚间</div>
+        </div>
+        <ul>
+          <li>建立 SwiftUI 工程与基础文件结构。</li>
+          <li>完成文稿编辑、自动分句、播放/暂停、重置、当前句高亮、已读内容弱化。</li>
+          <li>加入语音跟随抽象接口、模拟识别引擎、模糊对齐器和预测推进 + 识别校正模型。</li>
+          <li>完成沉浸式播放、双击开始/暂停、中心进度线、手动寻句、倒计时、镜像和参数记忆。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>2026-04-29：iPhone / iPadOS Universal 横屏适配</div>
+          <div class="time">上午</div>
+        </div>
+        <ul>
+          <li>工程从 iPad-only 调整为 iPhone + iPad Universal。</li>
+          <li>iPhone 与 iPadOS 均锁定横屏。</li>
+          <li>iPhone 新增全屏提词、顶部编辑入口、底部紧凑控制栏和编辑弹窗。</li>
+          <li>版本进入 <code>0.3.0</code>，随后为 TestFlight 准备升级到 <code>0.3.1</code>。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>2026-04-29：真机接入与构建验证</div>
+          <div class="time">上午</div>
+        </div>
+        <ul>
+          <li>iPhone 17 Pro 完成 Mac 配对和 Developer Mode 设置。</li>
+          <li>真机构建、安装通过；启动阶段曾因开发者证书未信任被 iOS 安全策略拦截。</li>
+          <li>Release Archive 成功，Organizer 可识别归档。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>2026-04-29：Bundle ID 与 TestFlight 准备</div>
+          <div class="time">中午前</div>
+        </div>
+        <ul>
+          <li>Bundle ID 从 <code>com.codex.smartprompter</code> 调整为 <code>com.blkero.prompter</code>。</li>
+          <li>版本升级为 <code>0.3.2 (5)</code>，避免与旧 Archive 混淆。</li>
+          <li>新增个人开发者 TestFlight 文档、发布说明和非豁免加密声明。</li>
+          <li>新 Bundle ID 下普通构建和 Release Archive 均通过。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>2026-04-29：发布冻结</div>
+          <div class="time">当前</div>
+        </div>
+        <ul>
+          <li>Xcode Organizer 上传 App Store Connect 时提示：免费 Personal Team 未加入 Apple Developer Program。</li>
+          <li>决定暂不付费，先冻结保存当前 iPhone/iPadOS 通用候选版本。</li>
+          <li>Archive 已保存到项目内 <code>releases/0.3.2-5/</code>，并同步更新开发文档。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、功能与状态</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>状态</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>iPhone 横屏提词</td>
+          <td><span class="status ok">已完成</span></td>
+          <td>全屏提词、紧凑控制栏、编辑弹窗。</td>
+        </tr>
+        <tr>
+          <td>iPadOS 分栏提词</td>
+          <td><span class="status ok">已完成</span></td>
+          <td>文稿编辑 + 提词播放分栏保持可用。</td>
+        </tr>
+        <tr>
+          <td>手动寻句</td>
+          <td><span class="status ok">已完成</span></td>
+          <td>中心进度线 + 暂停滑动定位。</td>
+        </tr>
+        <tr>
+          <td>参数记忆</td>
+          <td><span class="status ok">已完成</span></td>
+          <td>字号、速度、行距、宽度、焦点、镜像、语音跟随开关等写入 UserDefaults。</td>
+        </tr>
+        <tr>
+          <td>语音跟随</td>
+          <td><span class="status">原型阶段</span></td>
+          <td>当前为 Mock 引擎；真实麦克风识别和小模型待接入。</td>
+        </tr>
+        <tr>
+          <td>TestFlight</td>
+          <td><span class="status">暂缓</span></td>
+          <td>需付费 Apple Developer Program 后才能上传 App Store Connect。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、后续恢复发布步骤</h2>
+    <ol>
+      <li>加入付费 Apple Developer Program。</li>
+      <li>在 Xcode 中选择正式个人开发者 Team，而不是免费 Personal Team。</li>
+      <li>在 App Store Connect 创建 App，Bundle ID 使用 <code>com.blkero.prompter</code>。</li>
+      <li>从当前工程重新 Archive，或参考已保存的 <code>0.3.2 (5)</code> Archive。</li>
+      <li>通过 Xcode Organizer 执行 <code>Distribute App → App Store Connect</code>。</li>
+      <li>上传完成后配置 TestFlight 外部测试；如 Apple 要求，提交 Beta App Review。</li>
+    </ol>
+
+    <h3>发布前建议优先优化</h3>
+    <ul>
+      <li>接入真实麦克风采集与端侧小模型，替换 <code>MockSpeechTrackingEngine</code>。</li>
+      <li>增加文稿保存/历史列表，避免用户每次从默认样本文稿开始。</li>
+      <li>补充 iPhone/iPadOS 多尺寸横屏回归测试。</li>
+      <li>准备隐私政策、App Store 截图、关键词、应用描述和测试反馈邮箱。</li>
+      <li>加入基础测试：分句、模糊对齐、设置持久化和播放推进。</li>
+    </ul>
+
+    <pre>当前冻结判断：
+BLKero Prompter 0.3.2 (5) 适合作为后续 TestFlight 前的本地保存候选版。
+发布阻塞来自账号资格，不来自工程构建。
+下一次恢复发布时，应优先确认 Apple Developer Program 状态和 App Store Connect Bundle ID。</pre>
+  </section>
+</body>
+</html>
